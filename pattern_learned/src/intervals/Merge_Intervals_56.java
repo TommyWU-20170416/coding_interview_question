@@ -24,10 +24,10 @@ public class Merge_Intervals_56 {
     public static void main(String[] args) {
         Merge_Intervals_56 r = new Merge_Intervals_56();
         Merge_Intervals_56.Solution s = r.new Solution();
-        int[][] intervals = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};
+        int[][] intervals = {{1, 3}, {2, 6}, {8, 19}, {15, 18}};
         int[][] result = s.merge(intervals);
 
-        System.out.println("reuslt:" + result);
+        System.out.println("reuslt:" + Arrays.deepToString(result));
     }
 
 
@@ -68,20 +68,37 @@ public class Merge_Intervals_56 {
          * 把 sort 改成 如下
          * Runtime: 8ms, Beats 84.36%
          */
+//        public int[][] merge(int[][] intervals) {
+//            Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+//            List<int[]> result = new ArrayList<>();
+//            result.add(intervals[0]);
+//            int[] lastInterval = intervals[0];
+//
+//            for (int[] interval : intervals) {
+//                if (interval[0] <= lastInterval[1]) {
+//                    lastInterval[1] = Math.max(interval[1], lastInterval[1]);
+//                } else {
+//                    result.add(interval);
+//                    lastInterval = interval;
+//                }
+//            }
+//            return result.toArray(new int[result.size()][]);
+//        }
         public int[][] merge(int[][] intervals) {
             Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
-            List<int[]> result = new ArrayList<>();
-            result.add(intervals[0]);
-            int[] lastInterval = intervals[0];
 
-            for (int[] interval : intervals) {
-                if (interval[0] <= lastInterval[1]) {
-                    lastInterval[1] = Math.max(interval[1], lastInterval[1]);
+            int[] cur = intervals[0];
+            List<int[]> result = new ArrayList<>();
+            for (int[] next : intervals) {
+                if (next[0] <= cur[1]) {
+                    cur[1] = Math.max(next[1], cur[1]);
                 } else {
-                    result.add(interval);
-                    lastInterval = interval;
+                    result.add(cur);
+                    cur = next;
                 }
             }
+            result.add(cur);
+
             return result.toArray(new int[result.size()][]);
         }
     }
