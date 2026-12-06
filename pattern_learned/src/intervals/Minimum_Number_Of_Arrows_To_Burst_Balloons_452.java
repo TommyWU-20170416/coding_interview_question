@@ -17,16 +17,29 @@ public class Minimum_Number_Of_Arrows_To_Burst_Balloons_452 {
         Minimum_Number_Of_Arrows_To_Burst_Balloons_452 r = new Minimum_Number_Of_Arrows_To_Burst_Balloons_452();
         Minimum_Number_Of_Arrows_To_Burst_Balloons_452.Solution s = r.new Solution();
 
+        System.out.println("==== points1 ====");
         int[][] points1 = {{10, 16}, {2, 8}, {1, 6}, {7, 12}};
-        int result1 = s.findMinArrowShots(points1);
-        System.out.println("reuslt:" + result1); // 2
+        System.out.println("reuslt:" + s.findMinArrowShots(points1)); // 2
         System.out.println("reuslt:" + s.findMinArrowShots_better(points1)); // 2
+        System.out.println("reuslt:" + s.findMinArrowShots_fast(points1)); // 2
 
+        System.out.println("==== points2 ====");
         int[][] points2 = {{1, 2}, {3, 4}, {5, 6}, {7, 8}};
-        int result2 = s.findMinArrowShots(points2);
-        System.out.println("reuslt:" + result2); // 4
+        System.out.println("reuslt:" + s.findMinArrowShots(points2)); // 4
         System.out.println("reuslt:" + s.findMinArrowShots_better(points2)); // 4
+        System.out.println("reuslt:" + s.findMinArrowShots_fast(points2)); // 2
 
+        System.out.println("==== points3 ====");
+        int[][] points3 = {{-2147483648, 2147483647}};
+        System.out.println("reuslt:" + s.findMinArrowShots(points3)); // 1
+        System.out.println("reuslt:" + s.findMinArrowShots_better(points3)); // 1
+        System.out.println("reuslt:" + s.findMinArrowShots_fast(points3)); // 1
+
+        System.out.println("==== points4 ====");
+        int[][] points4 = {{-2147483648, 2147483647}, {-2147483648, 2147483647}}; // 1
+        System.out.println("reuslt:" + s.findMinArrowShots(points4)); // 1
+        System.out.println("reuslt:" + s.findMinArrowShots_better(points4)); // 1
+        System.out.println("reuslt:" + s.findMinArrowShots_fast(points4)); // 1
     }
 
     class Solution {
@@ -78,11 +91,34 @@ public class Minimum_Number_Of_Arrows_To_Burst_Balloons_452 {
 
                 // Q: 什麼情境會讓 arrow 增加
                 // A: 已經排除掉破掉的氣球後，全新的一批
-                if (arrowPosition < point[0]) {
+                if (arrows == 0 || arrowPosition < point[0]) {
                     arrows++;
                     arrowPosition = point[1];
                 }
             }
+            return arrows;
+        }
+
+        /**
+         * 如果要在更快一點，就是
+         */
+        public int findMinArrowShots_fast(int[][] points) {
+
+            if (points.length == 0) return 0;
+
+            Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1]));
+
+            int arrows = 1, arrowPos = points[0][1];
+
+            for (int i = 1; i < points.length; i++) {
+
+                // 要加 arrow 的情境
+                if (arrowPos < points[i][0]) {
+                    arrows++;
+                    arrowPos = points[i][1];
+                }
+            }
+
             return arrows;
         }
     }
