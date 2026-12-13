@@ -31,15 +31,26 @@ public class Interval_List_Intersections_986 {
 
     class Solution {
         public int[][] intervalIntersection(int[][] firstList, int[][] secondList) {
+
             List<int[]> result = new ArrayList<>();
             int i = 0;
             int j = 0;
+
             while (i < firstList.length && j < secondList.length) {
+
+                // 取交集
+                // [A_start, B_start] 找最大 => start
+                // [A_end,   B_end]   找最小 => end
+                // start <= end 代表有交集，如果不好想，就想成 start > end 代表什麼
                 int start = Math.max(firstList[i][0], secondList[j][0]);
                 int end = Math.min(firstList[i][1], secondList[j][1]);
                 if (start <= end) {
                     result.add(new int[]{start, end});
                 }
+
+                // 由於使用 two pointer 要有前進的理由
+                // 這邊找出誰的 end 先結束，就代表處理完成，所以可以前進
+                // 如果 firstList[i][1] = secondList[j][1] 就是兩邊都處理完，都可以前進，不會影響本題答案
                 if (firstList[i][1] < secondList[j][1]) {
                     i++;
                 } else {
